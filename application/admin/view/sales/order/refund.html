@@ -1,0 +1,34 @@
+<form id="refund-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Order_sn')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">{$row.order_sn|htmlentities}</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Service_fee')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">¥{$row.service_fee|htmlentities}（{:__('Max refund amount')}: ¥{$maxRefundAmount|htmlentities}）</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Refund_amount')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-refund_amount" class="form-control" name="row[refund_amount]" type="number" step="0.01" min="0.01" max="{$maxRefundAmount|htmlentities}" value="" placeholder="{:__('Please enter refund amount')}" data-rule="required;range(0.01~{$maxRefundAmount})">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="text-warning"><i class="fa fa-info-circle"></i> {:__('Refund contract void tip')}</p>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-danger btn-embossed disabled">{:__('Confirm refund')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

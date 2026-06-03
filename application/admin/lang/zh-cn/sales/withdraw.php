@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'Id'                    => 'ID',
+    'Sales_id'              => '销售ID',
+    'Sales_name'            => '销售姓名',
+    'Sales_username'        => '销售账号',
+    'Amount'                => '提现金额',
+    'Real_name'             => '收款姓名',
+    'Bank_name'             => '开户行',
+    'Branch_name'           => '支行',
+    'Bank_display'          => '开户行/支行',
+    'Card_no'               => '银行卡号',
+    'Status'                => '状态',
+    'Remark'                => '申请备注',
+    'Admin_remark'          => '审核备注',
+    'Createtime'            => '申请时间',
+    'Updatetime'            => '更新时间',
+    'Pending'               => '待审核',
+    'Approved'              => '已通过',
+    'Rejected'              => '已拒绝',
+    'Approve'               => '审核通过',
+    'Reject'                => '拒绝',
+    'Please enter reject reason' => '请输入拒绝原因',
+    'Operation completed'   => '操作成功',
+    'Detail'                => '详情',
+];

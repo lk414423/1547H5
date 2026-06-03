@@ -1,0 +1,141 @@
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+        <div class="panel-lead">
+            <em>{:__('Claim_sn')}: {$row.claim_sn|htmlentities}</em>
+            <span class="text-muted"> / {:__('Order_sn')}: {$row.order_sn|htmlentities}</span>
+            <span class="label label-info">{$row.status_text|htmlentities}</span>
+            <span class="text-muted"> / {:__('Handler_names')}: {$row.handler_names|htmlentities}</span>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="panel panel-info">
+            <div class="panel-heading"><i class="fa fa-tasks"></i> {:__('Audit progress')}</div>
+            <div class="panel-body">
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                    <tr>
+                        <th>{:__('Task node')}</th>
+                        <th>{:__('Biz audit')}</th>
+                        <th>{:__('Finance audit')}</th>
+                        <th>{:__('Task status')}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach name="auditProgress" item="prog"}
+                    <tr>
+                        <td>{$prog.label|htmlentities}</td>
+                        <td>{$prog.biz_text|htmlentities}</td>
+                        <td>{$prog.finance_text|htmlentities}</td>
+                        <td>{$prog.status_text|htmlentities}</td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <a data-toggle="collapse" href="#order-snapshot-panel" class="collapsed">
+                    <i class="fa fa-file-text-o"></i> {:__('Presale order info')}
+                    <span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+                </a>
+            </div>
+            <div id="order-snapshot-panel" class="panel-collapse collapse">
+                <div class="panel-body" style="max-height:320px;overflow-y:auto;">
+                    {include file="claim/claim/order_snapshot" /}
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" role="tablist">
+            {foreach name="taskMeta" item="meta" key="taskType"}
+            <li role="presentation" class="{:$taskType=='repair_node'?'active':''}">
+                <a href="#tab-{$taskType}" role="tab" data-toggle="tab">{$meta.label|htmlentities}</a>
+            </li>
+            {/foreach}
+        </ul>
+
+        <div class="tab-content" style="padding-top:15px;">
+            {foreach name="taskMeta" item="meta" key="taskType"}
+            <div role="tabpanel" class="tab-pane {:$taskType=='repair_node'?'active':''}" id="tab-{$taskType}">
+                <h5>{:__('Task history')}</h5>
+                {if empty($meta.history)}
+                <p class="text-muted">{:__('No task records yet')}</p>
+                {else/}
+                {foreach name="meta.history" item="task"}
+                <div class="panel panel-default claim-task-record" data-task-id="{$task.id}">
+                    <div class="panel-heading clearfix">
+                        <strong>{$task.submit_admin_name|htmlentities}</strong>
+                        <span class="text-muted"> {$task.createtime_text|htmlentities}</span>
+                        <span class="label label-default pull-right">{$task.status_text|htmlentities}</span>
+                    </div>
+                    <div class="panel-body">
+                        <pre style="white-space:pre-wrap;background:transparent;border:0;padding:0;margin:0 0 10px;">{$task.payload_text|htmlentities}</pre>
+                        {if $task.confirm_terminate_contract !== null}
+                        <p><strong>{:__('Confirm terminate contract')}:</strong> {$task.confirm_terminate_text|htmlentities}</p>
+                        {/if}
+                        {if $task.biz_audit_remark}
+                        <p class="text-warning"><strong>{:__('Biz audit remark')}:</strong> {$task.biz_audit_remark|htmlentities}（{$task.biz_audit_admin_name|htmlentities} {$task.biz_audit_time_text|htmlentities}）</p>
+                        {/if}
+                        {if $task.finance_audit_remark}
+                        <p class="text-warning"><strong>{:__('Finance audit remark')}:</strong> {$task.finance_audit_remark|htmlentities}（{$task.finance_audit_admin_name|htmlentities} {$task.finance_audit_time_text|htmlentities}）</p>
+                        {/if}
+                        <div class="btn-group btn-group-xs">
+                            {if $task.can_biz_audit}
+                            <button type="button" class="btn btn-success btn-biz-approve" data-task-id="{$task.id}">{:__('Biz approve')}</button>
+                            <button type="button" class="btn btn-danger btn-biz-reject" data-task-id="{$task.id}">{:__('Biz reject')}</button>
+                            {/if}
+                            {if $task.can_finance_audit}
+                            <button type="button" class="btn btn-success btn-finance-approve" data-task-id="{$task.id}">{:__('Finance approve')}</button>
+                            <button type="button" class="btn btn-danger btn-finance-reject" data-task-id="{$task.id}">{:__('Finance reject')}</button>
+                            {/if}
+                        </div>
+                    </div>
+                </div>
+                {/foreach}
+                {/if}
+
+                {if $meta.can_submit}
+                <hr>
+                <h5>{:__('Submit for audit')}</h5>
+                <form class="form-horizontal claim-task-form" role="form" data-task-type="{$taskType|htmlentities}" data-claim-id="{$row.id}" method="POST" action="">
+                    {:token()}
+                    <input type="hidden" name="task_type" value="{$taskType|htmlentities}">
+                    {if $taskType == 'repair_node'}
+                    {include file="claim/claim/task_form_repair" /}
+                    {elseif $taskType == 'salvage_disposal'/}
+                    {include file="claim/claim/task_form_salvage" /}
+                    {elseif $taskType == 'company_expense'/}
+                    {include file="claim/claim/task_form_expense" /}
+                    {else/}
+                    {include file="claim/claim/task_form_compensation" /}
+                    {/if}
+                    <div class="form-group terminate-contract-group" style="display:none;">
+                        <label class="control-label col-xs-12 col-sm-2">{:__('Confirm terminate contract')}:</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select name="confirm_terminate_contract" class="form-control">
+                                <option value="">{:__('Please select')}</option>
+                                <option value="1">{:__('Yes')}</option>
+                                <option value="0">{:__('No')}</option>
+                            </select>
+                            <span class="help-block">{:__('Terminate contract tip')}</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-xs-12 col-sm-2"></label>
+                        <div class="col-xs-12 col-sm-8">
+                            <button type="button" class="btn btn-success btn-embossed btn-submit-task">{:__('Submit for audit')}</button>
+                        </div>
+                    </div>
+                </form>
+                {elseif $canOperate && $meta.has_active/}
+                <p class="text-info">{:__('Task pending audit tip')}</p>
+                {elseif !$canOperate/}
+                <p class="text-warning">{:__('Only assigned followers can submit tasks')}</p>
+                {/if}
+            </div>
+            {/foreach}
+        </div>
+    </div>
+</div>

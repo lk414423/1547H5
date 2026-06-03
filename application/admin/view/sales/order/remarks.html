@@ -1,0 +1,44 @@
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+        <div class="panel-lead">
+            <em>{:__('Order_sn')}: {$row.order_sn|htmlentities}</em>
+            <span class="text-muted"> / {$row.owner_name|htmlentities}</span>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="remark-list">
+            {if empty($remarks)}
+            <p class="text-muted text-center">{:__('No remarks yet')}</p>
+            {else/}
+            {foreach name="remarks" item="item"}
+            <div class="remark-item" style="margin-bottom:20px;">
+                <div class="clearfix" style="margin-bottom:8px;">
+                    <strong>{:__('Operator_name')}: {$item.operator_name|htmlentities}</strong>
+                    <span class="pull-right text-muted">{$item.createtime_text|htmlentities}</span>
+                </div>
+                <div class="well well-sm" style="margin-bottom:0;white-space:pre-wrap;word-break:break-all;">{$item.content|htmlentities}</div>
+            </div>
+            {/foreach}
+            {/if}
+        </div>
+
+        <hr>
+
+        <form id="remark-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+            {:token()}
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Remark_content')}:</label>
+                <div class="col-xs-12 col-sm-10">
+                    <textarea id="c-content" class="form-control" name="content" rows="4" data-rule="required" placeholder="{:__('Please enter remark content')}"></textarea>
+                </div>
+            </div>
+            <div class="form-group layer-footer">
+                <label class="control-label col-xs-12 col-sm-2"></label>
+                <div class="col-xs-12 col-sm-10">
+                    <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('Add remark')}</button>
+                    <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

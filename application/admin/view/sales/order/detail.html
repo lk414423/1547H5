@@ -1,0 +1,63 @@
+<table class="table table-striped">
+    <tbody>
+    <tr><th colspan="2" class="bg-gray">基本信息</th></tr>
+    <tr><th>{:__('Id')}</th><td>{$row.id}</td></tr>
+    <tr><th>{:__('Order_sn')}</th><td>{$row.order_sn|htmlentities}</td></tr>
+    <tr><th>{:__('Status')}</th><td>{$row.status_text|htmlentities}</td></tr>
+    <tr><th>{:__('Sales_name')}</th><td>{$row.sales_name|htmlentities} ({$row.sales_username|htmlentities})</td></tr>
+    <tr><th>{:__('Channel_name')}</th><td>{$row.channel_name|htmlentities}</td></tr>
+    <tr><th>{:__('Product_name')}</th><td>{$row.product_name|htmlentities}</td></tr>
+    <tr><th>{:__('Amount')}</th><td>¥{$row.amount|htmlentities}</td></tr>
+    <tr><th>{:__('Commission')}</th><td>¥{$row.commission|htmlentities}</td></tr>
+    <tr><th>{:__('Service_fee')}</th><td>¥{$row.service_fee|htmlentities}</td></tr>
+    <tr><th>{:__('Createtime')}</th><td>{$row.createtime|datetime}</td></tr>
+    <tr><th>{:__('Approve_time')}</th><td>{if $row.approve_time}{$row.approve_time|datetime}{else/}-{/if}</td></tr>
+    <tr><th colspan="2" class="bg-gray">车主信息</th></tr>
+    <tr><th>{:__('Owner_name')}</th><td>{$row.owner_name|htmlentities}</td></tr>
+    <tr><th>{:__('Id_number')}</th><td>{$row.id_number|htmlentities}</td></tr>
+    <tr><th>{:__('Phone')}</th><td>{$row.phone|htmlentities}</td></tr>
+    <tr><th colspan="2" class="bg-gray">车辆信息</th></tr>
+    <tr><th>{:__('Plate_no')}</th><td>{$row.plate_no|htmlentities}</td></tr>
+    <tr><th>{:__('Vehicle_brand')}</th><td>{$row.vehicle_brand|htmlentities}</td></tr>
+    <tr><th>{:__('Vehicle_model')}</th><td>{$row.vehicle_model|htmlentities}</td></tr>
+    <tr><th>{:__('Usage_type')}</th><td>{$row.usage_type_text|htmlentities}</td></tr>
+    <tr><th>{:__('Vin')}</th><td>{$row.vin|htmlentities}</td></tr>
+    <tr><th>{:__('Engine_no')}</th><td>{$row.engine_no|htmlentities}</td></tr>
+    <tr><th>{:__('Register_date')}</th><td>{$row.register_date|htmlentities}</td></tr>
+    <tr><th>{:__('Invoice_amount')}</th><td>¥{$row.invoice_amount|htmlentities}</td></tr>
+    <tr><th>{:__('Tax_amount')}</th><td>¥{$row.tax_amount|htmlentities}</td></tr>
+    <tr><th colspan="2" class="bg-gray">合同信息</th></tr>
+    <tr><th>{:__('Channel_address')}</th><td>{$row.channel_address|htmlentities}</td></tr>
+    <tr><th>{:__('Need_invoice')}</th><td>{$row.need_invoice_text|htmlentities}</td></tr>
+    <tr><th>{:__('Contract_start_time')}</th><td>{:$row.contract_start_time?datetime($row.contract_start_time):''}</td></tr>
+    <tr><th>{:__('Contract_term')}</th><td>{$row.contract_term|htmlentities} 年</td></tr>
+    <tr><th>{:__('Contract_voided')}</th><td>{$row.contract_voided_text|htmlentities}</td></tr>
+    <tr><th>{:__('Remark')}</th><td>{$row.remark|htmlentities}</td></tr>
+    <tr><th colspan="2" class="bg-gray">收款信息</th></tr>
+    <tr><th>{:__('Payment_platform')}</th><td>{$row.payment_platform|htmlentities|default='-'}</td></tr>
+    <tr><th>{:__('Payment_arrival_date')}</th><td>{$row.payment_arrival_date|htmlentities|default='-'}</td></tr>
+    <tr><th>{:__('Payment_confirm_time')}</th><td>{:$row.payment_confirm_time?datetime($row.payment_confirm_time):''}</td></tr>
+    {if $row.supplement_insurance_company_id || $row.supplement_insurance_images}
+    <tr><th colspan="2" class="bg-gray">补充保险资料</th></tr>
+    <tr><th>{:__('Insurance_company')}</th><td>{$row.supplement_insurance_company_name|htmlentities|default='-'}</td></tr>
+    <tr><th>{:__('Supplement_purchase_amount')}</th><td>¥{$row.supplement_purchase_amount|htmlentities|default='0.00'}</td></tr>
+    <tr><th>{:__('Supplement_insurance_images')}</th><td>
+        {if $row.supplement_insurance_images}
+        {php}$supplementImages = explode(',', $row['supplement_insurance_images']);{/php}
+        {foreach name="supplementImages" item="img"}
+        {if $img}<a href="{$img|cdnurl}" target="_blank"><img src="{$img|cdnurl}" style="max-height:80px;margin-right:8px;" /></a>{/if}
+        {/foreach}
+        {else/}-{/if}
+    </td></tr>
+    <tr><th>{:__('Supplement_time')}</th><td>{:$row.supplement_time?datetime($row.supplement_time):''}</td></tr>
+    {/if}
+    {if $row.status == 'refunded'}
+    <tr><th colspan="2" class="bg-gray">退单信息</th></tr>
+    <tr><th>{:__('Refund_amount')}</th><td>¥{$row.refund_amount|htmlentities|default='0.00'}</td></tr>
+    <tr><th>{:__('Refund_time')}</th><td>{:$row.refund_time?datetime($row.refund_time):''}</td></tr>
+    {/if}
+    <tr><th>{:__('Createtime')}</th><td>{:$row.createtime?datetime($row.createtime):''}</td></tr>
+    <tr><th>{:__('Paytime')}</th><td>{:$row.paytime?datetime($row.paytime):''}</td></tr>
+    <tr><th>{:__('Completetime')}</th><td>{:$row.completetime?datetime($row.completetime):''}</td></tr>
+    </tbody>
+</table>

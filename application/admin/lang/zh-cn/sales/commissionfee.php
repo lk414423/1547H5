@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'Commission and fee management' => '佣金与费用管理',
+    'Order_sn'                      => '订单编号',
+    'Service_fee'                   => '合同服务金额',
+    'Product_name'                  => '产品名称',
+    'Insurance_commission_rate'     => '保险佣金比例',
+    'Insurance_company'             => '保险公司',
+    'Sales_username'                => '销售员账号',
+    'Sales_name'                    => '销售员姓名',
+    'Sales_commission_rate'         => '销售佣金比例',
+    'Sales_commission_amount'       => '销售实际获得佣金',
+    'Channel_username'              => '渠道账号',
+    'Channel_name'                  => '渠道姓名',
+    'Channel_commission_rate'       => '渠道佣金比例',
+    'Channel_commission_amount'     => '渠道实际获得佣金',
+    'Approve_time'                  => '审核通过时间',
+    'Order detail'                  => '订单详情',
+    'Pending'                       => '待审核',
+    'Approved'                      => '已通过',
+    'Payment_confirmed'             => '财务确认收款',
+    'Rejected'                      => '未通过',
+    'Refunded'                      => '已退单',
+    'Status'                        => '状态',
+    'Createtime'                    => '订单创建时间',
+    'Operate'                       => '操作',
+];

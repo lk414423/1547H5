@@ -1,0 +1,47 @@
+<form id="supplement-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Order_sn')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">{$row.order_sn|htmlentities}</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Insurance_company')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <select id="c-supplement_insurance_company_id" class="form-control selectpicker" name="row[supplement_insurance_company_id]" data-rule="required">
+                <option value="">{:__('Please select insurance company')}</option>
+                {foreach name="insuranceList" item="name" key="id"}
+                <option value="{$id}" {if $row.supplement_insurance_company_id == $id}selected{/if}>{$name|htmlentities}</option>
+                {/foreach}
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Supplement_purchase_amount')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-supplement_purchase_amount" class="form-control" name="row[supplement_purchase_amount]" type="number" step="0.01" min="0" value="{$row.supplement_purchase_amount|htmlentities}" placeholder="{:__('Please enter purchase amount')}" data-rule="required">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Supplement_insurance_images')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-supplement_insurance_images" class="form-control" size="50" name="row[supplement_insurance_images]" type="text" value="{$row.supplement_insurance_images|htmlentities}" data-rule="required">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="faupload-supplement_insurance_images" class="btn btn-danger faupload" data-input-id="c-supplement_insurance_images" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp,image/webp" data-multiple="true" data-preview-id="p-supplement_insurance_images"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-supplement_insurance_images" class="btn btn-primary fachoose" data-input-id="c-supplement_insurance_images" data-mimetype="image/*" data-multiple="true"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+            </div>
+            <ul class="row list-inline faupload-preview" id="p-supplement_insurance_images"></ul>
+            <span class="help-block">{:__('Supplement images help')}</span>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('Confirm supplement')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

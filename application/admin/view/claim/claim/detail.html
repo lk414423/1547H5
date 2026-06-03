@@ -1,0 +1,52 @@
+<table class="table table-striped">
+    <tbody>
+    <tr><th colspan="2" class="bg-gray">售后单信息</th></tr>
+    <tr><th>{:__('Claim_sn')}</th><td>{$row.claim_sn|htmlentities}</td></tr>
+    <tr><th>{:__('Order_sn')}</th><td>{$row.order_sn|htmlentities}</td></tr>
+    <tr><th>{:__('Status')}</th><td>{$row.status_text|htmlentities}</td></tr>
+    <tr><th>{:__('Handler_names')}</th><td>{$row.handler_names|htmlentities}</td></tr>
+    <tr><th>{:__('Creator_name')}</th><td>{$row.creator_name|htmlentities}</td></tr>
+    <tr><th>{:__('Remark')}</th><td>{$row.remark|htmlentities|default='-'}</td></tr>
+    <tr><th>{:__('Createtime')}</th><td>{:$row.createtime?datetime($row.createtime):''}</td></tr>
+
+    <tr><th colspan="2" class="bg-gray">关联售前订单信息</th></tr>
+    <tr><th>{:__('Order_sn')}</th><td>{$orderSnapshot.order_sn|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Status')}</th><td>{$orderSnapshot.status_text|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Sales_name')}</th><td>{$orderSnapshot.sales_name|default='-'|htmlentities} ({$orderSnapshot.sales_username|default='-'|htmlentities})</td></tr>
+    <tr><th>{:__('Channel_name')}</th><td>{$orderSnapshot.channel_name|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Product_name')}</th><td>{$orderSnapshot.product_name|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Amount')}</th><td>¥{$orderSnapshot.amount|default='0.00'|htmlentities}</td></tr>
+    <tr><th>{:__('Commission')}</th><td>¥{$orderSnapshot.commission|default='0.00'|htmlentities}</td></tr>
+    <tr><th>{:__('Service_fee')}</th><td>¥{$orderSnapshot.service_fee|default='0.00'|htmlentities}</td></tr>
+
+    <tr><th colspan="2" class="bg-gray">车主信息</th></tr>
+    <tr><th>{:__('Owner_name')}</th><td>{$orderSnapshot.owner_name|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Id_number')}</th><td>{$orderSnapshot.id_number|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Phone')}</th><td>{$orderSnapshot.phone|default='-'|htmlentities}</td></tr>
+
+    <tr><th colspan="2" class="bg-gray">车辆信息</th></tr>
+    <tr><th>{:__('Plate_no')}</th><td>{$orderSnapshot.plate_no|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Vehicle_brand')}</th><td>{$orderSnapshot.vehicle_brand|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Vehicle_model')}</th><td>{$orderSnapshot.vehicle_model|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Usage_type')}</th><td>{$orderSnapshot.usage_type_text|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Vin')}</th><td>{$orderSnapshot.vin|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Engine_no')}</th><td>{$orderSnapshot.engine_no|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Register_date')}</th><td>{$orderSnapshot.register_date|default='-'|htmlentities}</td></tr>
+
+    <tr><th colspan="2" class="bg-gray">合同信息</th></tr>
+    <tr><th>{:__('Channel_address')}</th><td>{$orderSnapshot.channel_address|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Need_invoice')}</th><td>{$orderSnapshot.need_invoice_text|default='-'|htmlentities}</td></tr>
+    <tr><th>{:__('Contract_start_time')}</th><td>{:isset($orderSnapshot.contract_start_time) && $orderSnapshot.contract_start_time ? datetime($orderSnapshot.contract_start_time) : ''}</td></tr>
+    <tr><th>{:__('Contract_term')}</th><td>{$orderSnapshot.contract_term|default='-'|htmlentities} 年</td></tr>
+    <tr><th>{:__('Order_remark')}</th><td>{$orderSnapshot.remark|default='-'|htmlentities}</td></tr>
+
+    <tr><th colspan="2" class="bg-gray">{:__('Claim remarks')}</th></tr>
+    <tr>
+        <td colspan="2" style="padding:0;border:0;">
+            <div style="padding:12px;">
+                {include file="claim/claim/remarks_panel" /}
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>

@@ -1,0 +1,15 @@
+<table class="table table-striped">
+    <tbody>
+    <tr><th>{:__('Id')}</th><td>{$row.id}</td></tr>
+    <tr><th>{:__('Sales_name')}</th><td>{$row.sales_name|htmlentities} ({$row.sales_username|htmlentities})</td></tr>
+    <tr><th>{:__('Amount')}</th><td>¥{$row.amount|htmlentities}</td></tr>
+    <tr><th>{:__('Status')}</th><td>{$row.status_text|htmlentities}</td></tr>
+    <tr><th>{:__('Real_name')}</th><td>{$row.real_name|htmlentities}</td></tr>
+    <tr><th>{:__('Bank_display')}</th><td>{$row.bank_display|htmlentities}</td></tr>
+    <tr><th>{:__('Card_no')}</th><td>{$row.card_no|htmlentities}</td></tr>
+    <tr><th>{:__('Remark')}</th><td>{$row.remark|htmlentities}</td></tr>
+    <tr><th>{:__('Admin_remark')}</th><td>{$row.admin_remark|htmlentities}</td></tr>
+    <tr><th>{:__('Createtime')}</th><td>{:$row.createtime?datetime($row.createtime):''}</td></tr>
+    <tr><th>{:__('Updatetime')}</th><td>{:$row.updatetime?datetime($row.updatetime):''}</td></tr>
+    </tbody>
+</table>

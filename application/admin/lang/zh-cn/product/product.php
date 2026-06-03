@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'Name'                    => '产品名称',
+    'Thumb'                   => '产品缩略图',
+    'Contract_id'             => '关联合同',
+    'Contract_name'           => '关联合同名称',
+    'Service_fee'             => '合同服务费用',
+    'Insurance_company_id'    => '关联保险公司',
+    'Insurance_company_name'  => '关联保险公司',
+    'Insurance_commission_rate' => '保险佣金比例',
+    'Insurance commission rate tip' => '用于佣金与费用管理展示，按产品配置的保险返点/佣金比例',
+    'Images'                  => '产品轮播图',
+    'Content'                 => '产品详情',
+    'Product'                 => '产品',
+    'Commission settings'     => '佣金设置',
+    'Commission_tip'          => '说明',
+    'Commission_empty_tip'    => '产品佣金比例留空时，将按销售/渠道账号的统一佣金比例结算',
+    'Sales_commission'        => '销售佣金设置',
+    'Channel_commission'      => '渠道佣金设置',
+    'Default_commission_rate' => '默认佣金比例',
+    'Product_commission_rate' => '产品佣金比例',
+    'Leave empty for default' => '留空使用默认',
+    'No sales data'           => '暂无销售数据',
+    'No channel data'         => '暂无渠道数据',
+    'Commission rate must be between 0 and 100' => '佣金比例须在0-100之间',
+    'Please select'           => '请选择',
+];

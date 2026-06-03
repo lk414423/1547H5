@@ -1,0 +1,21 @@
+<form id="reject-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Order_sn')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">{$row.order_sn|htmlentities}</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3"><span class="text-danger">*</span> {:__('Reject reason')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea name="remark" class="form-control" rows="4" data-rule="required" placeholder="{:__('Please enter reject reason')}"></textarea>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-danger btn-embossed disabled">{:__('Confirm reject')}</button>
+        </div>
+    </div>
+</form>

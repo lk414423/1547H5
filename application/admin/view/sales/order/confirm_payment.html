@@ -1,0 +1,34 @@
+<form id="confirm-payment-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Order_sn')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">{$row.order_sn|htmlentities}</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Amount')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <p class="form-control-static">¥{$row.amount|htmlentities}</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Payment_platform')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-payment_platform" class="form-control" name="payment_platform" type="text" value="{$row.payment_platform|htmlentities}" placeholder="{:__('Please enter payment platform')}" data-rule="required">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-3">{:__('Payment_arrival_date')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-payment_arrival_date" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" name="payment_arrival_date" type="text" value="{$row.payment_arrival_date|htmlentities}" placeholder="{:__('Please select arrival date')}" data-rule="required">
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('Confirm payment')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

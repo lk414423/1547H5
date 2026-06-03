@@ -1,0 +1,123 @@
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+        <div class="panel-lead">
+            <em>{:__('Profit analysis')}</em>
+            <span class="text-muted"> / {:__('Claim_sn')}: {$row.claim_sn|htmlentities}</span>
+            <span class="text-muted"> / {:__('Order_sn')}: {$row.order_sn|htmlentities}</span>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="alert alert-info" style="margin-bottom:15px;">
+            <strong>{:__('Company profit')}：</strong>{$profit.formula_full|htmlentities}
+        </div>
+
+        <table class="table table-bordered table-condensed" style="margin-bottom:20px;max-width:720px;">
+            <thead>
+            <tr class="bg-gray"><th colspan="3">{:__('Profit calculation')}</th></tr>
+            <tr><th>{:__('Item')}</th><th>{:__('Sign')}</th><th>{:__('Amount')}</th></tr>
+            </thead>
+            <tbody>
+            {foreach name="profit.calculation_steps" item="step"}
+            <tr>
+                <td>{$step.label|htmlentities}</td>
+                <td>{$step.sign|htmlentities}</td>
+                <td>{$step.amount_text|htmlentities}</td>
+            </tr>
+            {/foreach}
+            <tr class="success">
+                <th colspan="2">{:__('Company profit')}</th>
+                <th>¥{$profit.profit|htmlentities}</th>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th colspan="3">{:__('Income items')}</th>
+                    </tr>
+                    <tr>
+                        <th>{:__('Item')}</th>
+                        <th>{:__('Amount')}</th>
+                        <th>{:__('Data source')}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>{$profit.income.repair_rebate.label|htmlentities}</td>
+                        <td>{$profit.income.repair_rebate.amount_text|htmlentities}</td>
+                        <td>{$profit.income.repair_rebate.status_text|htmlentities}</td>
+                    </tr>
+                    <tr>
+                        <td>{$profit.income.salvage_amount.label|htmlentities}</td>
+                        <td>{$profit.income.salvage_amount.amount_text|htmlentities}</td>
+                        <td>{$profit.income.salvage_amount.status_text|htmlentities}</td>
+                    </tr>
+                    <tr>
+                        <td>{$profit.income.compensation_amount.label|htmlentities}</td>
+                        <td>{$profit.income.compensation_amount.amount_text|htmlentities}</td>
+                        <td>{$profit.income.compensation_amount.status_text|htmlentities}</td>
+                    </tr>
+                    <tr>
+                        <td>{$profit.income.service_fee.label|htmlentities}</td>
+                        <td>{$profit.income.service_fee.amount_text|htmlentities}</td>
+                        <td>{$profit.income.service_fee.status_text|htmlentities}</td>
+                    </tr>
+                    <tr>
+                        <td>{$profit.income.insurance_rebate.label|htmlentities}</td>
+                        <td>{$profit.income.insurance_rebate.amount_text|htmlentities}</td>
+                        <td>{$profit.income.insurance_rebate.status_text|htmlentities}</td>
+                    </tr>
+                    <tr class="info">
+                        <th>{:__('Income total')}</th>
+                        <th colspan="2">¥{$profit.income.total|htmlentities}</th>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <table class="table table-bordered table-striped">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th colspan="3">{:__('Expense items')}（{$profit.expense.mode_text|htmlentities}）</th>
+                    </tr>
+                    <tr>
+                        <th>{:__('Item')}</th>
+                        <th>{:__('Amount')}</th>
+                        <th>{:__('Data source')}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {if empty($profit.expense.items)}
+                    <tr><td colspan="3" class="text-muted text-center">{:__('No expense data')}</td></tr>
+                    {else/}
+                    {foreach name="profit.expense.items" item="expItem"}
+                    <tr>
+                        <td>{$expItem.label|htmlentities}</td>
+                        <td>{$expItem.amount_text|htmlentities}</td>
+                        <td>{$expItem.status_text|htmlentities}</td>
+                    </tr>
+                    {/foreach}
+                    {/if}
+                    <tr class="warning">
+                        <th>{:__('Expense total')}</th>
+                        <th colspan="2">¥{$profit.expense.total|htmlentities}</th>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-4">
+                <div class="panel panel-success">
+                    <div class="panel-heading text-center">{:__('Company profit')}</div>
+                    <div class="panel-body text-center" style="font-size:32px;font-weight:bold;padding:30px 10px;">
+                        ¥{$profit.profit|htmlentities}
+                    </div>
+                </div>
+                <div class="well well-sm">
+                    <p class="text-muted" style="margin:0;">{:__('Profit calc tip')}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

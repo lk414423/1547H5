@@ -1,0 +1,48 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    {:token()}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Order_sn')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-order_sn" data-rule="required" class="form-control" name="row[order_sn]" type="text" placeholder="{:__('Please enter presale order sn')}">
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-info" id="btn-lookup-order">{:__('Lookup order')}</button>
+                </span>
+            </div>
+            <span class="help-block">{:__('Same order can create multiple after-sales claims')}</span>
+        </div>
+    </div>
+
+    <div id="order-preview" class="col-xs-12 col-sm-8 col-sm-offset-2" style="display:none;margin-bottom:15px;">
+        <div class="panel panel-default">
+            <div class="panel-heading">{:__('Presale order info')}</div>
+            <div class="panel-body" id="order-preview-body"></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Handler_names')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <select id="c-handler_admin_ids" class="form-control selectpicker" name="row[handler_admin_ids][]" multiple data-rule="required" title="{:__('Please select handlers')}">
+                {foreach name="handlerList" item="handler"}
+                <option value="{$handler.id}">{$handler.label|htmlentities} ({$handler.username|htmlentities})</option>
+                {/foreach}
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Remark')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-remark" class="form-control" name="row[remark]" rows="4" placeholder="{:__('Please enter remark')}"></textarea>
+        </div>
+    </div>
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

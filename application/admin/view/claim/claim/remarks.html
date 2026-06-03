@@ -1,0 +1,11 @@
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+        <div class="panel-lead">
+            <em>{:__('Claim_sn')}: {$row.claim_sn|htmlentities}</em>
+            <span class="text-muted"> / {:__('Order_sn')}: {$row.order_sn|htmlentities}</span>
+        </div>
+    </div>
+    <div class="panel-body">
+        {include file="claim/claim/remarks_panel" /}
+    </div>
+</div>
